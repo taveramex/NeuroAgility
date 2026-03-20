@@ -4,6 +4,7 @@ import NicknameInput from './components/NicknameInput'
 import GameScreen from './components/GameScreen'
 import ResultsScreen from './components/ResultsScreen'
 import LeaderboardScreen from './components/LeaderboardScreen'
+import AboutScreen from './components/AboutScreen'
 import { initializeDatabase } from './services/supabaseClient'
 
 export default function App() {
@@ -60,12 +61,17 @@ export default function App() {
     setScreen('leaderboard')
   }
 
+  const handleViewAbout = () => {
+    setScreen('about')
+  }
+
   return (
     <>
       {screen === 'menu' && (
         <MenuScreen
           onSelectMode={handleSelectMode}
           onViewLeaderboard={handleViewLeaderboard}
+          onViewAbout={handleViewAbout}
         />
       )}
 
@@ -96,6 +102,10 @@ export default function App() {
 
       {screen === 'leaderboard' && (
         <LeaderboardScreen onBackHome={handleBackHome} />
+      )}
+
+      {screen === 'about' && (
+        <AboutScreen onBackHome={handleBackHome} />
       )}
     </>
   )

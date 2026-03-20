@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { Zap, BarChart3 } from 'lucide-react'
+import { Zap, BarChart3, Info } from 'lucide-react'
 
-export default function MenuScreen({ onSelectMode, onViewLeaderboard }) {
+export default function MenuScreen({ onSelectMode, onViewLeaderboard, onViewAbout }) {
   const [hoverMode, setHoverMode] = useState(null)
 
   return (
@@ -68,13 +68,20 @@ export default function MenuScreen({ onSelectMode, onViewLeaderboard }) {
         </div>
 
         {/* Leaderboard Button */}
-        <div className="text-center">
+        <div className="text-center space-y-3">
           <button
             onClick={onViewLeaderboard}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-slate-700/50 hover:bg-slate-600 border border-slate-600 text-white rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-slate-600/50"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-slate-700/50 hover:bg-slate-600 border border-slate-600 text-white rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-slate-600/50 mr-3"
           >
             <BarChart3 className="w-5 h-5" />
             Ver Rankings
+          </button>
+          <button
+            onClick={onViewAbout}
+            className="inline-flex items-center gap-2 px-8 py-3 bg-slate-700/50 hover:bg-slate-600 border border-slate-600 text-white rounded-lg font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-slate-600/50"
+          >
+            <Info className="w-5 h-5" />
+            Acerca de
           </button>
         </div>
 
