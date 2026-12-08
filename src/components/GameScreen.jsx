@@ -13,6 +13,7 @@ export default function GameScreen({ nickname, modoJuego, onGameEnd, onCancel })
   const inputRef = useRef(null)
   const startTimeRef = useRef(Date.now())
   const timerIntervalRef = useRef(null)
+  const advancingRef = useRef(false)
 
   // Inicializar operaciones
   useEffect(() => {
@@ -42,12 +43,14 @@ export default function GameScreen({ nickname, modoJuego, onGameEnd, onCancel })
   const handleSubmitAnswer = (e) => {
     e.preventDefault()
 
-    if (!gameActive || operations.length === 0) return
+    // Ignorar envíos vacíos o mientras se avanza a la siguiente operación
+    if (!gameActive || operations.length === 0 || advancingRef.current || !userAnswer) return
 
     const currentOp = operations[currentIndex]
     const isCorrect = validateAnswer(userAnswer, currentOp.correctAnswer)
 
     if (isCorrect) {
+      advancingRef.current = true
       setFeedback({ type: 'correct', message: '✓ Correcto!' })
       
       // Avanzar a la siguiente operación
@@ -59,6 +62,7 @@ export default function GameScreen({ nickname, modoJuego, onGameEnd, onCancel })
           setCurrentIndex(currentIndex + 1)
           setUserAnswer('')
           setFeedback(null)
+          advancingRef.current = false
         }
       }, 300)
     } else {
